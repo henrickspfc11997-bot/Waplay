@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Waplay — entretenimento, TV ao vivo, filmes, séries e esportes. Teste grátis por 4 horas.">
+<title>Waplay — Entretenimento</title>
+<style>
+:root{
+  --green:#20d366;--green2:#0d9f4d;--bg:#030b07;--card:rgba(8,24,15,.82);
+  --line:rgba(67,137,91,.28);--muted:#a9b8ae;--white:#fff;--soft:#dce7df;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white);line-height:1.5;overflow-x:hidden}
+body:before{
+  content:"";position:fixed;inset:-30px;z-index:-2;
+  background:
+    url("https://iili.io/CmqBBSI.jpg") 5% 10%/260px 390px no-repeat,
+    url("https://iili.io/CmCcJxj.jpg") 25% 80%/240px 360px no-repeat,
+    url("https://iili.io/CmqB5Kl.jpg") 55% 15%/260px 390px no-repeat,
+    url("https://iili.io/CmCcFfV.png") 82% 70%/250px 375px no-repeat,
+    url("https://iili.io/CmqxWI1.jpg") 95% 10%/240px 360px no-repeat;
+  filter:blur(3px);opacity:.18;transform:scale(1.08);
+}
+body:after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(1,8,5,.72);pointer-events:none}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,calc(100% - 32px));margin:auto}
+header{position:sticky;top:0;z-index:50;background:rgba(3,11,7,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1.8px}.logo span{color:var(--green)}
+nav{display:flex;gap:22px;font-size:13px;color:#c9d6ce}
+nav a:hover{color:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 18px;border-radius:10px;font-weight:800;font-size:13px;border:1px solid transparent;transition:.2s;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.green{background:var(--green);color:#031108;box-shadow:0 8px 28px rgba(32,211,102,.16)}
+.outline{border-color:#326b49;color:#fff;background:rgba(0,0,0,.12)}
+.whatsapp-top{display:inline-flex;align-items:center;gap:8px;color:#fff;border:1px solid rgba(37,211,102,.45);background:rgba(37,211,102,.10);padding:10px 13px;border-radius:999px;font-size:12px;font-weight:800}
+.wa-dot{width:25px;height:25px;border-radius:50%;background:#25d366;color:#06200f;display:grid;place-items:center;font-weight:900}
+.hero{position:relative;padding:78px 0 55px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 35%,rgba(32,211,102,.22),transparent 34%),linear-gradient(135deg,rgba(3,13,8,.85),rgba(3,12,8,.48))}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.eyebrow{color:var(--green);font-size:11px;font-weight:900;letter-spacing:3px;margin-bottom:14px}
+h1{font-size:clamp(45px,6vw,78px);line-height:.94;letter-spacing:-4px;max-width:760px}
+h1 span{color:var(--green)}
+.hero p{color:var(--muted);font-size:17px;max-width:640px;margin:22px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.checks{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px;color:#a8b8ae;font-size:11px}
+.hero-panel{border:1px solid rgba(70,147,97,.32);border-radius:24px;padding:27px;background:linear-gradient(145deg,rgba(10,35,22,.84),rgba(3,15,9,.78));box-shadow:0 25px 80px #0008;backdrop-filter:blur(8px)}
+.hero-panel .mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}
+.mini-grid div{height:112px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.mini-grid img{width:100%;height:100%;object-fit:cover}
+.stats{position:relative;margin-top:-5px}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:rgba(8,27,17,.9);border:1px solid #235638;border-radius:16px;padding:21px;text-align:center;box-shadow:0 15px 40px #0005}
+.stat strong{display:block;font-size:30px;letter-spacing:-1px;color:var(--green)}
+.stat span{font-size:12px;color:#bdc9c1}
+section{padding:82px 0}
+.center{text-align:center;max-width:760px;margin:0 auto 40px}
+.center h2{font-size:clamp(34px,5vw,55px);line-height:1;letter-spacing:-3px;margin:8px 0 13px}
+.center p{color:var(--muted);font-size:14px}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.category{position:relative;min-height:185px;padding:25px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(10,32,20,.94),rgba(4,17,10,.88));overflow:hidden;transition:.25s}
+.category:hover{transform:translateY(-5px);border-color:rgba(32,211,102,.5);box-shadow:0 20px 55px #0007}
+.category:after{content:"";position:absolute;right:-40px;bottom:-50px;width:140px;height:140px;border-radius:50%;background:rgba(32,211,102,.08);filter:blur(2px)}
+.category-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(32,211,102,.12);border:1px solid rgba(32,211,102,.25);color:var(--green);font-size:23px;margin-bottom:25px}
+.category h3{font-size:18px;margin-bottom:7px}.category p{font-size:12px;color:var(--muted)}
+.category .arrow{position:absolute;right:19px;top:20px;color:#8aa394;font-size:20px}
+.dark{background:rgba(2,12,8,.78);border-top:1px solid rgba(64,132,88,.12);border-bottom:1px solid rgba(64,132,88,.12)}
+.showcase{display:grid;gap:48px}
+.showcase-section h3{font-size:20px;margin-bottom:14px}.showcase-section h3 span{color:var(--green)}
+.catalog{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.poster-card{aspect-ratio:2/3;position:relative;border-radius:11px;overflow:hidden;border:1px solid rgba(79,145,101,.28);background:#111;box-shadow:0 12px 30px #0005;transition:.2s}
+.poster-card:hover{transform:translateY(-4px);border-color:rgba(32,211,102,.55)}
+.poster-card img{width:100%;height:100%;object-fit:cover;display:block}
+.poster-card:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 62%,rgba(0,0,0,.5))}
+.badge-small{position:absolute;z-index:2;left:7px;bottom:7px;font-size:8px;font-weight:900;letter-spacing:.6px;color:#eaf5ed;background:rgba(0,0,0,.6);padding:5px 7px;border-radius:7px}
+.devices{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.devices h2{font-size:clamp(38px,5vw,60px);line-height:1;letter-spacing:-3px}
+.devices p{color:var(--muted);margin:18px 0}
+.device-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.device-card{padding:18px 10px;text-align:center;border:1px solid var(--line);border-radius:15px;background:rgba(8,26,16,.86);font-size:11px;color:#d5e0d8}
+.device-card b{display:block;font-size:25px;margin-bottom:7px}
+.device-note{margin-top:14px;font-size:11px;color:#879a8d}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.plan{background:rgba(7,23,14,.92);border:1px solid var(--line);border-radius:17px;padding:28px;position:relative}
+.plan.best{border-color:#2fa95e;box-shadow:0 18px 60px #20d36612}.tag{position:absolute;right:15px;top:15px;background:var(--green);color:#031108;font-size:8px;font-weight:900;padding:6px;border-radius:4px}
+.plan h3{font-size:20px}.plan>p{color:#819184;font-size:12px}.price{font-size:43px;font-weight:900;margin:23px 0}.price small{font-size:11px;color:#819184;font-weight:400}
+.plan ul{list-style:none;margin-bottom:24px}.plan li{font-size:12px;color:#c4d0c7;margin:10px 0}.plan li:before{content:"✓";color:var(--green);margin-right:8px}.plan .btn{width:100%}
+.pay{text-align:center;margin-top:38px}.pay h3{font-size:10px;color:var(--green);letter-spacing:3px;margin-bottom:17px}.pay span{display:inline-block;padding:12px 17px;background:#0a1910;border:1px solid var(--line);border-radius:8px;font-size:12px;margin:4px}
+.cta{background:linear-gradient(110deg,rgba(13,41,23,.96),rgba(7,28,17,.94));border:1px solid #285b3c;border-radius:19px;padding:38px;display:flex;align-items:center;justify-content:space-between;gap:25px;box-shadow:0 20px 60px #0006}
+.cta h2{font-size:38px;letter-spacing:-2px}.cta p{color:var(--muted);font-size:13px;margin-top:5px}
+.faq{max-width:850px;margin:auto}details{border-bottom:1px solid var(--line);padding:20px 0}summary{cursor:pointer;font-weight:800;font-size:14px}details p{color:var(--muted);font-size:12px;margin-top:11px}
+footer{border-top:1px solid var(--line);padding:42px 0 25px;color:#819184;font-size:11px;background:rgba(2,9,6,.75)}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footlogo{font-size:22px;font-weight:900;color:#fff}.footlogo span{color:var(--green)}.footlinks{display:flex;gap:17px}.footlinks a:hover{color:var(--green)}.copy{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:10px}
+.whatsapp{position:fixed;right:18px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25d366;color:#041108;display:grid;place-items:center;font-size:28px;font-weight:900;box-shadow:0 10px 30px #0009;border:3px solid rgba(255,255,255,.16)}
+@media(max-width:1000px){nav{display:none}.hero-grid,.devices{grid-template-columns:1fr}.category-grid{grid-template-columns:repeat(2,1fr)}.catalog{grid-template-columns:repeat(5,1fr)}.plans{grid-template-columns:1fr}.whatsapp-top{display:none}}
+@media(max-width:650px){
+ .container{width:min(100% - 24px,1180px)}section{padding:68px 0}.hero{padding-top:52px}.hero-grid{gap:28px}h1{letter-spacing:-3px}
+ .stats-grid{grid-template-columns:1fr}.stat strong{font-size:27px}.category-grid{grid-template-columns:1fr 1fr;gap:9px}.category{min-height:170px;padding:18px}.category-icon{margin-bottom:19px}
+ .catalog{grid-template-columns:repeat(4,1fr);gap:7px}.showcase-section h3{font-size:18px}.device-grid{grid-template-columns:repeat(2,1fr)}
+ .cta{padding:30px 24px;flex-direction:column;align-items:flex-start}.cta h2{font-size:32px}.cta .btn{width:100%}.copy{flex-direction:column}
+}
+@media(max-width:420px){.catalog{grid-template-columns:repeat(3,1fr)}.hero-panel .mini-grid div{height:95px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#inicio">WA<span>PLAY</span></a>
+    <nav>
+      <a href="#conteudo">Categorias</a><a href="#catalogo">Destaques</a><a href="#dispositivos">Dispositivos</a><a href="#planos">Planos</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="whatsapp-top" href="https://wa.me/5589988129336?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Waplay%20e%20gostaria%20de%20fazer%20o%20teste%20gratuito%20de%204%20horas.%20Poderia%20me%20ajudar%2C%20por%20favor%3F"><span class="wa-dot">◉</span> Falar no WhatsApp</a>
+    <a class="btn green" href="#teste">TESTE GRÁTIS</a>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">ENTRETENIMENTO PARA VOCÊ</div>
+      <h1>Seu mundo de entretenimento com a <span>Waplay.</span></h1>
+      <p>TV ao vivo, filmes, séries e esportes em uma experiência simples, moderna e feita para você assistir onde quiser.</p>
+      <div class="actions">
+        <a class="btn green" href="https://wa.me/5589988129336?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Waplay%20e%20gostaria%20de%20fazer%20o%20teste%20gratuito%20de%204%20horas.%20Poderia%20me%20ajudar%2C%20por%20favor%3F">🎁 Testar grátis por 4 horas</a>
+        <a class="btn outline" href="#planos">Ver planos</a>
+      </div>
+      <div class="checks"><span>✓ Teste gratuito</span><span>✓ Suporte pelo WhatsApp</span><span>✓ Assista onde quiser</span></div>
+    </div>
+    <div class="hero-panel">
+      <div class="eyebrow">DESTAQUES</div>
+      <h2>Uma prévia do catálogo.</h2>
+      <p style="color:var(--muted);font-size:13px;margin-top:7px">Veja alguns conteúdos em destaque.</p>
+      <div class="mini-grid">
+        <div><img src="https://iili.io/CmqBBSI.th.jpg" alt="Destaque"></div>
+        <div><img src="https://iili.io/CmCcJxj.th.jpg" alt="Destaque"></div>
+        <div><img src="https://iili.io/CmqB5Kl.th.jpg" alt="Destaque"></div>
+        <div><img src="https://iili.io/CmCcFfV.th.png" alt="Destaque"></div>
+        <div><img src="https://iili.io/CmqBoAX.th.jpg" alt="Destaque"></div>
+        <div><img src="https://iili.io/CmqxWI1.th.jpg" alt="Destaque"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container stats-grid">
+    <div class="stat"><strong>+30 mil</strong><span>Filmes</span></div>
+    <div class="stat"><strong>+7 mil</strong><span>Séries</span></div>
+    <div class="stat"><strong>+2 mil</strong><span>Canais ao vivo</span></div>
+  </div>
+</section>
+
+<section id="conteudo">
+  <div class="container">
+    <div class="center"><div class="eyebrow">WAPLAY</div><h2>Entretenimento em um só lugar.</h2><p>Escolha uma categoria e conheça os destaques disponíveis.</p></div>
+    <div class="category-grid">
+      <a class="category" href="#catalogo"><div class="category-icon">◉</div><div class="arrow">→</div><h3>TV ao vivo</h3><p>Programação ao vivo e canais disponíveis no serviço.</p></a>
+      <a class="category" href="#filmes"><div class="category-icon">▣</div><div class="arrow">→</div><h3>Filmes</h3><p>Confira alguns títulos em destaque no catálogo.</p></a>
+      <a class="category" href="#series"><div class="category-icon">▤</div><div class="arrow">→</div><h3>Séries</h3><p>Veja uma seleção visual de séries disponíveis.</p></a>
+      <a class="category" href="#esportes"><div class="category-icon">★</div><div class="arrow">→</div><h3>Esportes</h3><p>Conteúdos esportivos para acompanhar seus momentos favoritos.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="catalogo">
+<div class="container">
+  <div class="center"><div class="eyebrow">DESTAQUES</div><h2>Veja algumas capas.</h2><p>As imagens abaixo são apenas uma referência visual do catálogo.</p></div>
+  <div class="showcase">
+    <div class="showcase-section" id="filmes"><h3>🎬 <span>Filmes</span></h3><div class="catalog">
+      <div class="poster-card"><img src="https://iili.io/CmqBBSI.th.jpg" alt="Filme em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmCcJxj.th.jpg" alt="Filme em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmqB5Kl.th.jpg" alt="Filme em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmCcFfV.th.png" alt="Filme em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmqBoAX.th.jpg" alt="Filme em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmCcK0B.th.jpg" alt="Filme em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmCcBJ1.th.jpg" alt="Filme em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmqxMmP.th.jpg" alt="Filme em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/Cmqx1dQ.th.jpg" alt="Filme em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmqxE7V.th.jpg" alt="Filme em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmqBxNn.th.jpg" alt="Filme em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmqxGkB.th.jpg" alt="Filme em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmqxWI1.th.jpg" alt="Filme em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmCcAfp.th.jpg" alt="Filme em destaque"><span class="badge-small">DESTAQUE</span></div>
+    </div></div>
+
+    <div class="showcase-section" id="series"><h3>📺 <span>Séries</span></h3><div class="catalog">
+      <div class="poster-card"><img src="https://iili.io/CmCc5gI.th.jpg" alt="Série em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmqxXhF.th.png" alt="Série em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmqBn9t.th.jpg" alt="Série em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmCccen.th.jpg" alt="Série em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmqxNEJ.th.jpg" alt="Série em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmCcEXf.th.jpg" alt="Série em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmqxOrv.th.jpg" alt="Série em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmqBToG.th.jpg" alt="Série em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmqBzts.th.jpg" alt="Série em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmCcXgS.th.jpg" alt="Série em destaque"><span class="badge-small">DESTAQUE</span></div>
+    </div></div>
+
+    <div class="showcase-section" id="esportes"><h3>⚽ <span>Esportes</span></h3><div class="catalog">
+      <div class="poster-card"><img src="https://iili.io/CmCha6u.th.jpg" alt="Esporte em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmCcvXj.th.jpg" alt="Esporte em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmCckzb.th.jpg" alt="Esporte em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmCcOmu.th.jpg" alt="Esporte em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmCcw79.th.jpg" alt="Esporte em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmCcNee.th.jpg" alt="Esporte em destaque"><span class="badge-small">DESTAQUE</span></div>
+      <div class="poster-card"><img src="https://iili.io/CmCcg1V.th.jpg" alt="Esporte em destaque"><span class="badge-small">DESTAQUE</span></div>
+    </div></div>
+  </div>
+</div>
+</section>
+
+<section id="dispositivos">
+  <div class="container devices">
+    <div>
+      <div class="eyebrow">ASSISTA ONDE QUISER</div>
+      <h2>Na sua TV, no celular ou onde estiver.</h2>
+      <p>A Waplay pode ser acessada em dispositivos com internet compatíveis com o serviço.</p>
+      <div class="device-grid">
+        <div class="device-card"><b>📺</b>Smart TV</div>
+        <div class="device-card"><b>📦</b>TV Box</div>
+        <div class="device-card"><b>🔥</b>Fire TV Stick</div>
+        <div class="device-card"><b>🎮</b>Videogame</div>
+        <div class="device-card"><b>📱</b>Celular</div>
+        <div class="device-card"><b>💻</b>Notebook</div>
+        <div class="device-card"><b>📲</b>Tablet</div>
+        <div class="device-card"><b>🌐</b>Outros com internet</div>
+      </div>
+      <p class="device-note">A compatibilidade pode variar conforme o dispositivo, aplicativo e conexão.</p>
+    </div>
+    <div class="hero-panel">
+      <div class="eyebrow">EXPERIÊNCIA MULTITELA</div>
+      <h2 style="font-size:34px;letter-spacing:-2px">Entretenimento do seu jeito.</h2>
+      <p style="color:var(--muted);font-size:13px;margin-top:10px">Escolha onde assistir e aproveite sua programação com praticidade.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="planos">
+<div class="container">
+  <div class="center"><div class="eyebrow">PLANOS WAPLAY</div><h2>Escolha o seu plano.</h2><p>Quanto maior o período, melhor o custo-benefício.</p></div>
+  <div class="plans">
+    <article class="plan"><h3>Mensal</h3><p>Flexibilidade para começar</p><div class="price">R$ 20 <small>/mês</small></div><ul><li>TV ao vivo</li><li>Filmes</li><li>Séries</li><li>Suporte</li></ul><a class="btn outline" href="https://wa.me/5589988129336?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20plano%20Mensal%20da%20Waplay%20por%20R%24%2020.">ASSINAR MENSAL</a></article>
+    <article class="plan best"><span class="tag">MELHOR CUSTO-BENEFÍCIO</span><h3>6 meses</h3><p>Mais economia</p><div class="price">R$ 85 <small>/6 meses</small></div><ul><li>TV ao vivo</li><li>Filmes</li><li>Séries</li><li>Suporte</li></ul><a class="btn green" href="https://wa.me/5589988129336?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20plano%20de%206%20meses%20da%20Waplay%20por%20R%24%2085.">ASSINAR 6 MESES</a></article>
+    <article class="plan"><h3>Anual</h3><p>O melhor preço</p><div class="price">R$ 150 <small>/ano</small></div><ul><li>TV ao vivo</li><li>Filmes</li><li>Séries</li><li>Suporte</li></ul><a class="btn outline" href="https://wa.me/5589988129336?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20plano%20Anual%20da%20Waplay%20por%20R%24%20150.">ASSINAR ANUAL</a></article>
+  </div>
+  <div class="pay"><h3>FORMAS DE PAGAMENTO</h3><span>PIX</span><span>CARTÃO</span><span>DEPÓSITO BANCÁRIO</span></div>
+</div>
+</section>
+
+<section id="teste">
+<div class="container">
+  <div class="cta">
+    <div><div class="eyebrow">4 HORAS TOTALMENTE GRÁTIS</div><h2>Experimente a Waplay.</h2><p>Clique no botão e o WhatsApp abrirá com uma mensagem pronta para solicitar seu teste.</p></div>
+    <a class="btn green" href="https://wa.me/5589988129336?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Waplay%20e%20gostaria%20de%20fazer%20o%20teste%20gratuito%20de%204%20horas.%20Poderia%20me%20ajudar%2C%20por%20favor%3F">SOLICITAR TESTE →</a>
+  </div>
+</div>
+</section>
+
+<section id="faq" class="dark">
+<div class="container faq">
+  <div class="center"><div class="eyebrow">FAQ</div><h2>Perguntas frequentes.</h2></div>
+  <details><summary>Como funciona o teste grátis de 4 horas?</summary><p>Clique em qualquer botão de teste e o WhatsApp será aberto com uma mensagem pronta para solicitar o teste. A ativação e as condições são informadas pela equipe.</p></details>
+  <details><summary>Quais conteúdos a Waplay oferece?</summary><p>TV ao vivo, filmes, séries e conteúdos esportivos disponibilizados conforme catálogo e direitos/licenças aplicáveis.</p></details>
+  <details><summary>Em quais aparelhos posso assistir?</summary><p>Smart TVs, TV Box, Fire TV Stick, videogames, celulares, notebooks e tablets, desde que o dispositivo seja compatível e tenha acesso à internet.</p></details>
+  <details><summary>Como falar com a Waplay?</summary><p>Use o botão verde do WhatsApp no topo ou o botão flutuante no canto da tela. A conversa já será aberta com uma mensagem pronta.</p></details>
+  <details><summary>Quais são as formas de pagamento?</summary><p>Cartão, Pix e depósito bancário. Fale pelo WhatsApp para receber as instruções.</p></details>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+  <div class="foot"><div><div class="footlogo">WA<span>PLAY</span></div><p>Entretenimento, TV ao vivo, filmes, séries e esportes.</p></div><div class="footlinks"><a href="#inicio">Início</a><a href="#catalogo">Destaques</a><a href="#planos">Planos</a><a href="#faq">FAQ</a><a href="https://wa.me/5589988129336">WhatsApp</a></div></div>
+  <div class="copy"><span>© 2026 Waplay. Todos os direitos reservados.</span><span>Conteúdo sujeito a direitos e licenças aplicáveis.</span></div>
+</div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/5589988129336?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Waplay%20e%20gostaria%20de%20fazer%20o%20teste%20gratuito%20de%204%20horas.%20Poderia%20me%20ajudar%2C%20por%20favor%3F" aria-label="Falar no WhatsApp">◉</a>
+</body>
+</html>
