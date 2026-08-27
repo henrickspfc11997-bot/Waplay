@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Waplay — entretenimento, TV ao vivo, filmes e séries. Teste grátis por 4 horas.">
+<title>Waplay — Entretenimento</title>
+<style>
+:root{--g:#20d366;--g2:#0e8f45;--bg:#04100a;--card:#0a1b11;--line:#173523;--muted:#9caf9f;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white);line-height:1.5}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,calc(100% - 32px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(4,16,10,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1.5px}.logo span{color:var(--g)}
+nav{display:flex;gap:24px;font-size:13px;color:#c8d5cb}nav a:hover{color:var(--g)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 18px;border-radius:9px;font-weight:800;font-size:13px;border:1px solid transparent;transition:.2s;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}.green{background:var(--g);color:#031108}.outline{border-color:#28543a;color:#fff}
+.hero{padding:75px 0 60px;background:radial-gradient(circle at 80% 40%,rgba(32,211,102,.22),transparent 35%),linear-gradient(145deg,#04100a,#07180e)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.eyebrow{color:var(--g);font-size:11px;font-weight:900;letter-spacing:3px;margin-bottom:15px}
+h1{font-size:clamp(45px,6vw,78px);line-height:.95;letter-spacing:-4px}h1 span{color:var(--g)}
+.hero p{color:var(--muted);font-size:17px;max-width:620px;margin:22px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.checks{display:flex;gap:15px;flex-wrap:wrap;margin-top:22px;color:#9caf9f;font-size:11px}
+.poster{min-height:455px;border-radius:22px;overflow:hidden;position:relative;background:url("https://iili.io/Cmqx1dQ.jpg") center/cover;border:1px solid #294333;box-shadow:0 25px 80px #0009}
+.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#000d)}
+.poster-content{position:absolute;z-index:2;left:25px;right:25px;bottom:25px}.badge{display:inline-block;background:#ef4444;border-radius:5px;padding:6px 9px;font-size:9px;font-weight:900;letter-spacing:1px}.poster h2{font-size:30px;line-height:1.05;margin:13px 0 6px}.poster p{font-size:12px;color:#d3ddd6}
+.test{margin-top:-25px;position:relative;z-index:3}.testbox{background:linear-gradient(110deg,#0b2917,#092015);border:1px solid #2c7147;border-radius:17px;padding:23px 25px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 18px 50px #0006}.testbox strong{display:block;font-size:20px}.testbox span{color:var(--muted);font-size:12px}
+section{padding:90px 0}.center{text-align:center;max-width:700px;margin:0 auto 42px}.center h2{font-size:clamp(34px,5vw,55px);line-height:1;letter-spacing:-3px;margin:9px 0 13px}.center p{color:var(--muted);font-size:14px}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.feature{background:var(--card);border:1px solid var(--line);padding:25px;border-radius:15px}.feature .icon{font-size:28px;margin-bottom:28px}.feature h3{font-size:17px;margin-bottom:7px}.feature p{font-size:12px;color:var(--muted)}
+.dark{background:#06140c}
+.catalog{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.poster-card{aspect-ratio:2/3;position:relative;border-radius:10px;overflow:hidden;border:1px solid #193b27;background:#111}.poster-card img{width:100%;height:100%;object-fit:cover;display:block}.poster-card:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,#000e)}.poster-card div{position:absolute;z-index:2;bottom:12px;left:12px;font-size:12px;font-weight:800}.poster-card small{display:block;color:#bdcabe;margin-top:3px;font-weight:400}
+.device{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.device h2{font-size:clamp(38px,5vw,60px);line-height:1;letter-spacing:-3px}.device p{color:var(--muted);margin:18px 0}.device ul{list-style:none;color:#c8d4cc;font-size:13px}.device li{margin:10px 0}.device li::before{content:"✓";color:var(--g);margin-right:9px;font-weight:900}.tv{height:320px;border:8px solid #202820;border-radius:18px;background:radial-gradient(circle,#12331d,#06100a);display:grid;place-items:center;box-shadow:0 25px 70px #0008}.tv b{font-size:42px}.tv b span{color:var(--g)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.plan{background:#09170e;border:1px solid var(--line);border-radius:17px;padding:28px;position:relative}.plan.best{border-color:#2fa95e;box-shadow:0 18px 60px #20d36612}.tag{position:absolute;right:15px;top:15px;background:var(--g);color:#031108;font-size:8px;font-weight:900;padding:6px;border-radius:4px}.plan h3{font-size:20px}.plan>p{color:#819184;font-size:12px}.price{font-size:43px;font-weight:900;margin:23px 0}.price small{font-size:11px;color:#819184;font-weight:400}.plan ul{list-style:none;margin-bottom:24px}.plan li{font-size:12px;color:#c4d0c7;margin:10px 0}.plan li:before{content:"✓";color:var(--g);margin-right:8px}.plan .btn{width:100%}
+.pay{text-align:center;margin-top:38px}.pay h3{font-size:10px;color:var(--g);letter-spacing:3px;margin-bottom:17px}.pay span{display:inline-block;padding:12px 17px;background:#0a1910;border:1px solid var(--line);border-radius:8px;font-size:12px;margin:4px}
+.cta{background:linear-gradient(110deg,#0d2917,#092015);border:1px solid #285b3c;border-radius:19px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:25px}.cta h2{font-size:38px;letter-spacing:-2px}.cta p{color:var(--muted);font-size:13px;margin-top:5px}
+.faq{max-width:850px;margin:auto}details{border-bottom:1px solid var(--line);padding:20px 0}summary{cursor:pointer;font-weight:800;font-size:14px}details p{color:var(--muted);font-size:12px;margin-top:11px}
+footer{border-top:1px solid var(--line);padding:42px 0 25px;color:#819184;font-size:11px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footlogo{font-size:22px;font-weight:900;color:#fff}.footlogo span{color:var(--g)}.footlinks{display:flex;gap:17px}.footlinks a:hover{color:var(--g)}.copy{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:10px}
+.whatsapp{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;color:#041108;display:grid;place-items:center;font-size:26px;font-weight:900;box-shadow:0 10px 30px #0008}
+@media(max-width:900px){nav{display:none}.hero-grid,.device{grid-template-columns:1fr}.features{grid-template-columns:1fr 1fr}.catalog{grid-template-columns:repeat(3,1fr)}.plans{grid-template-columns:1fr}.testbox,.cta{flex-direction:column;align-items:flex-start}.testbox .btn,.cta .btn{width:100%}}
+@media(max-width:560px){.container{width:min(100% - 24px,1180px)}section{padding:70px 0}.hero{padding-top:50px}.hero-grid{gap:28px}.poster{min-height:350px}h1{letter-spacing:-3px}.features{grid-template-columns:1fr}.catalog{grid-template-columns:repeat(2,1fr);gap:9px}.tv{height:230px}.tv b{font-size:32px}.cta{padding:30px 24px}.cta h2{font-size:32px}.copy{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container nav">
+<a class="logo" href="#inicio">WA<span>PLAY</span></a>
+<nav>
+<a href="#conteudo">Conteúdo</a>
+<a href="#catalogo">Catálogo</a>
+<a href="#planos">Planos</a>
+<a href="#faq">FAQ</a>
+</nav>
+<a class="btn green" href="#teste">TESTE GRÁTIS</a>
+</div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<div class="eyebrow">ENTRETENIMENTO PARA VOCÊ</div>
+<h1>Seu mundo de entretenimento com a <span>Waplay.</span></h1>
+<p>TV ao vivo, filmes e séries em uma experiência simples, moderna e feita para você assistir onde quiser.</p>
+<div class="actions">
+<a class="btn green" href="#teste">🎁 Testar grátis por 4 horas</a>
+<a class="btn outline" href="#planos">Ver planos</a>
+</div>
+<div class="checks"><span>✓ Teste totalmente grátis</span><span>✓ Conteúdo licenciado</span><span>✓ Suporte especializado</span></div>
+</div>
+<div class="poster">
+<div class="poster-content">
+<span class="badge">● DESTAQUE</span>
+<h2>Filmes, séries e TV ao vivo</h2>
+<p>Uma experiência completa de entretenimento.</p>
+</div>
+</div>
+</div>
+</section>
+
+<div class="container test" id="teste">
+<div class="testbox">
+<div><strong>🎁 4 HORAS GRÁTIS</strong><span>Experimente a Waplay totalmente grátis antes de escolher seu plano.</span></div>
+<a class="btn green" href="https://wa.me/5589988129336?text=Ol%C3%A1%21%20Quero%20aproveitar%20o%20teste%20gr%C3%A1tis%20de%204%20horas%20da%20Waplay.">QUERO MEU TESTE →</a>
+</div>
+</div>
+
+<section id="conteudo">
+<div class="container">
+<div class="center"><div class="eyebrow">WAPLAY</div><h2>Entretenimento em um só lugar.</h2><p>Uma experiência para acompanhar sua programação e encontrar seus conteúdos favoritos.</p></div>
+<div class="features">
+<div class="feature"><div class="icon">📡</div><h3>TV ao vivo</h3><p>Acompanhe a programação ao vivo disponibilizada no catálogo e no seu plano.</p></div>
+<div class="feature"><div class="icon">🎬</div><h3>Filmes</h3><p>Encontre filmes disponibilizados pela plataforma conforme os direitos de exibição.</p></div>
+<div class="feature"><div class="icon">📺</div><h3>Séries</h3><p>Encontre séries e episódios para assistir no seu ritmo.</p></div>
+<div class="feature"><div class="icon">🏆</div><h3>Esportes</h3><p>Acompanhe conteúdos esportivos disponíveis legalmente no serviço.</p></div>
+</div>
+</div>
+</section>
+
+<section class="dark" id="catalogo">
+<div class="container">
+<div class="center"><div class="eyebrow">DESTAQUES</div><h2>Veja alguns conteúdos.</h2><p>Imagens demonstrativas do catálogo. Publique apenas materiais para os quais o serviço tenha autorização de uso e exibição.</p></div>
+<div class="catalog">
+<div class="poster-card"><img src="https://iili.io/CmqBBSI.md.jpg" alt="Destaque Waplay"><div>Em destaque<small>Filmes e séries</small></div></div>
+<div class="poster-card"><img src="https://iili.io/CmqBoAX.md.jpg" alt="Destaque Waplay"><div>Em destaque<small>Filmes e séries</small></div></div>
+<div class="poster-card"><img src="https://iili.io/CmqBxNn.md.jpg" alt="Destaque Waplay"><div>Em destaque<small>Entretenimento</small></div></div>
+<div class="poster-card"><img src="https://iili.io/CmqBn9t.md.jpg" alt="Destaque Waplay"><div>Em destaque<small>Filmes e séries</small></div></div>
+<div class="poster-card"><img src="https://iili.io/CmqBToG.md.jpg" alt="Destaque Waplay"><div>Em destaque<small>Entretenimento</small></div></div>
+<div class="poster-card"><img src="https://iili.io/CmqBzts.md.jpg" alt="Destaque Waplay"><div>Em destaque<small>Filmes e séries</small></div></div>
+<div class="poster-card"><img src="https://iili.io/CmqB5Kl.md.jpg" alt="Destaque Waplay"><div>Em destaque<small>Entretenimento</small></div></div>
+<div class="poster-card"><img src="https://iili.io/CmqxMmP.md.jpg" alt="Destaque Waplay"><div>Em destaque<small>Filmes e séries</small></div></div>
+<div class="poster-card"><img src="https://iili.io/Cmqx1dQ.jpg" alt="Destaque Waplay"><div>Em destaque<small>Entretenimento</small></div></div>
+<div class="poster-card"><img src="https://iili.io/CmqxE7V.md.jpg" alt="Destaque Waplay"><div>Em destaque<small>Filmes e séries</small></div></div>
+<div class="poster-card"><img src="https://iili.io/CmqxGkB.md.jpg" alt="Destaque Waplay"><div>Em destaque<small>Entretenimento</small></div></div>
+<div class="poster-card"><img src="https://iili.io/CmqxWI1.md.jpg" alt="Destaque Waplay"><div>Em destaque<small>Filmes e séries</small></div></div>
+<div class="poster-card"><img src="https://iili.io/CmqxXhF.md.png" alt="Destaque Waplay"><div>Em destaque<small>Entretenimento</small></div></div>
+<div class="poster-card"><img src="https://iili.io/CmqxNEJ.md.jpg" alt="Destaque Waplay"><div>Em destaque<small>Filmes e séries</small></div></div>
+<div class="poster-card"><img src="https://iili.io/CmqxOrv.md.jpg" alt="Destaque Waplay"><div>Em destaque<small>Filmes e séries</small></div></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container device">
+<div>
+<div class="eyebrow">ASSISTA DO SEU JEITO</div>
+<h2>Na sua TV. No seu celular. Onde estiver.</h2>
+<p>Use a Waplay nos dispositivos oficialmente compatíveis com o serviço.</p>
+<ul><li>Smart TVs compatíveis</li><li>Celulares e tablets</li><li>Computadores</li><li>Qualidade conforme conteúdo, dispositivo e conexão</li></ul>
+</div>
+<div class="tv"><b>WA<span>PLAY</span></b></div>
+</div>
+</section>
+
+<section class="dark" id="planos">
+<div class="container">
+<div class="center"><div class="eyebrow">PLANOS WAPLAY</div><h2>Escolha o seu plano.</h2><p>Quanto maior o período, melhor o custo-benefício.</p></div>
+<div class="plans">
+<article class="plan"><h3>Mensal</h3><p>Flexibilidade para começar</p><div class="price">R$ 20 <small>/mês</small></div><ul><li>TV ao vivo</li><li>Filmes</li><li>Séries</li><li>Suporte</li></ul><a class="btn outline" href="https://wa.me/5589988129336?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20plano%20Mensal%20da%20Waplay%20por%20R%24%2020.">ASSINAR MENSAL</a></article>
+<article class="plan best"><span class="tag">MELHOR CUSTO-BENEFÍCIO</span><h3>6 meses</h3><p>Mais economia</p><div class="price">R$ 85 <small>/6 meses</small></div><ul><li>TV ao vivo</li><li>Filmes</li><li>Séries</li><li>Suporte</li></ul><a class="btn green" href="https://wa.me/5589988129336?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20plano%20de%206%20meses%20da%20Waplay%20por%20R%24%2085.">ASSINAR 6 MESES</a></article>
+<article class="plan"><h3>Anual</h3><p>O melhor preço</p><div class="price">R$ 150 <small>/ano</small></div><ul><li>TV ao vivo</li><li>Filmes</li><li>Séries</li><li>Suporte</li></ul><a class="btn outline" href="https://wa.me/5589988129336?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20plano%20Anual%20da%20Waplay%20por%20R%24%20150.">ASSINAR ANUAL</a></article>
+</div>
+<div class="pay"><h3>FORMAS DE PAGAMENTO</h3><span>PIX</span><span>CARTÃO</span><span>DEPÓSITO BANCÁRIO</span></div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="cta"><div><div class="eyebrow">4 HORAS TOTALMENTE GRÁTIS</div><h2>Experimente a Waplay.</h2><p>Fale com nossa equipe e solicite seu teste gratuito de 4 horas.</p></div><a class="btn green" href="https://wa.me/5589988129336?text=Ol%C3%A1%21%20Quero%20aproveitar%20o%20teste%20gr%C3%A1tis%20de%204%20horas%20da%20Waplay.">SOLICITAR TESTE →</a></div>
+</div>
+</section>
+
+<section id="faq" class="dark">
+<div class="container faq">
+<div class="center"><div class="eyebrow">FAQ</div><h2>Perguntas frequentes.</h2></div>
+<details><summary>Como funciona o teste grátis de 4 horas?</summary><p>Entre em contato pelo WhatsApp oficial e solicite o teste. A ativação e as condições são informadas pela equipe.</p></details>
+<details><summary>Quais conteúdos a Waplay oferece?</summary><p>TV ao vivo, filmes, séries e conteúdos esportivos disponibilizados conforme catálogo e direitos/licenças.</p></details>
+<details><summary>Quais são as formas de pagamento?</summary><p>Cartão, Pix e depósito bancário. Fale com o WhatsApp oficial para receber as instruções.</p></details>
+<details><summary>Como contratar um plano?</summary><p>Escolha um plano e toque no botão correspondente. O WhatsApp será aberto com uma mensagem pronta.</p></details>
+<details><summary>Em quais dispositivos posso assistir?</summary><p>A disponibilidade depende dos dispositivos oficialmente suportados pelo serviço. Confirme a compatibilidade antes da contratação.</p></details>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="foot"><div><div class="footlogo">WA<span>PLAY</span></div><p>Entretenimento, TV ao vivo, filmes e séries.</p></div><div class="footlinks"><a href="#inicio">Início</a><a href="#planos">Planos</a><a href="#faq">FAQ</a><a href="https://wa.me/5589988129336">WhatsApp</a></div></div>
+<div class="copy"><span>© 2026 Waplay. Todos os direitos reservados.</span><span>Conteúdo sujeito a direitos e licenças aplicáveis.</span></div>
+</div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/5589988129336?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Waplay%20e%20quero%20mais%20informa%C3%A7%C3%B5es." aria-label="Falar no WhatsApp">◉</a>
+</body>
+</html>
